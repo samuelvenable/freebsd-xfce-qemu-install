@@ -1,4 +1,6 @@
 #!/bin/sh
+service sshd stop
+service sshd onestop
 pkg update -f
 pkg install -y sudo git cmake pkgconf xorg-minimal twm xterm xclock virtio-gpu-qemu-kmod xf86-video-scfb lightdm lightdm-gtk-greeter xfce xfce4-goodies firefox thunderbird xarchiver networkmgr
 sysrc -f /boot/loader.conf virtio_gpu_qemu_load="YES"
