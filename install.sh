@@ -2,7 +2,7 @@
 service sshd stop
 service sshd onestop
 pkg update -f
-pkg install -y sudo git cmake pkgconf xorg-minimal twm xterm xclock virtio-gpu-qemu-kmod xf86-video-scfb lightdm lightdm-gtk-greeter xfce xfce4-goodies firefox thunderbird xarchiver networkmgr
+pkg install -y noto sudo git cmake pkgconf xorg-minimal twm xterm xclock virtio-gpu-qemu-kmod xf86-video-scfb lightdm lightdm-gtk-greeter xfce xfce4-goodies firefox thunderbird xarchiver networkmgr
 sysrc -f /boot/loader.conf virtio_gpu_qemu_load="YES"
 echo 'hw.virtio_gpu_qemu.width="1920"' >> /boot/loader.conf
 echo 'hw.virtio_gpu_qemu.height="1080"' >> /boot/loader.conf
