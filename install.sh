@@ -7,9 +7,12 @@ sysrc -f /boot/loader.conf virtio_gpu_qemu_load="YES"
 echo 'hw.virtio_gpu_qemu.width="1920"' >> /boot/loader.conf
 echo 'hw.virtio_gpu_qemu.height="1080"' >> /boot/loader.conf
 echo 'hw.virtio_gpu_qemu.refresh_rate="60"' >> /boot/loader.conf
+echo 'kern.corefile=/dev/null' >> /etc/sysctl.conf
+echo 'kern.coredump=0' >> /etc/sysctl.conf
 sysrc dbus_enable="YES"
 sysrc lightdm_enable="YES"
 sysrc sshd_enable="NO"
+sysrc dumpdev="NO"
 echo 'Section "Device"' > /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
 echo '    Identifier "Card0"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
 echo '    Driver     "scfb"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
