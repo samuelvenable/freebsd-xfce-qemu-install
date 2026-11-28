@@ -1,0 +1,18 @@
+#!/bin/sh
+pkg update
+pkg install sudo git cmake pkgconf xorg-minimal twm xterm xclock virtio-gpu-qemu-kmod xf86-video-scfb lightdm lightdm-gtk-greeter xfce xfce4-goodies firefox thunderbird xarchiver networkmgr
+sysrc -f /boot/loader.conf virtio_gpu_qemu_load="YES"
+echo 'hw.virtio_gpu_qemu.width="1920"' >> /boot/loader.conf
+echo 'hw.virtio_gpu_qemu.height="1080"' >> /boot/loader.conf
+echo 'hw.virtio_gpu_qemu.refresh_rate="60"' >> /boot/loader.conf
+sysrc dbus_enable="YES"
+sysrc lightdm_enable="YES"
+sysrc sshd_enable="NO"
+echo 'Section "Device"' > /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
+echo '    Identifier "Card0"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
+echo '    Driver     "scfb"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
+echo 'EndSection' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
+echo '%wheel ALL=(ALL:ALL) ALL' >> /usr/local/etc/sudoers
+pw useradd freebsd -m -G video,wheel -s /bin/sh
+rm -f `realpath "${0%/*}/${0##*/}"`
+reboot
