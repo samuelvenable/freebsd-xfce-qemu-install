@@ -9,6 +9,7 @@ echo 'hw.virtio_gpu_qemu.height="1080"' >> /boot/loader.conf
 echo 'hw.virtio_gpu_qemu.refresh_rate="60"' >> /boot/loader.conf
 echo 'kern.corefile=/dev/null' >> /etc/sysctl.conf
 echo 'kern.coredump=0' >> /etc/sysctl.conf
+sysrc hostname="freebsd"
 sysrc dbus_enable="YES"
 sysrc lightdm_enable="YES"
 sysrc sshd_enable="NO"
