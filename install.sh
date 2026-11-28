@@ -18,7 +18,7 @@ echo '    Identifier "Card0"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
 echo '    Driver     "scfb"' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
 echo 'EndSection' >> /usr/local/etc/X11/xorg.conf.d/driver-scfb.conf
 echo '%wheel ALL=(ALL:ALL) ALL' >> /usr/local/etc/sudoers
-pw useradd freebsd -n freebsd -m -w none -G video,wheel -s /bin/sh
+pw useradd -n freebsd -c freebsd -m -w none -G video,wheel -s /bin/sh
 su -l freebsd -c 'echo ". /usr/local/etc/xdg/xfce4/xinitrc" > ~/.xinitrc'
 su -l freebsd -c 'chmod u+x ~/.xinitrc'
 rm -f `realpath "${0%/*}/${0##*/}"`
