@@ -27,5 +27,6 @@ xfconf-query -c xfce4-session -np '/shutdown/ShowHybridSleep' -t 'bool' -s 'fals
 su -l freebsd -c 'echo ". /usr/local/etc/xdg/xfce4/xinitrc" > ~/.xinitrc'
 su -l freebsd -c 'chmod u+x ~/.xinitrc'
 su -l freebsd -c 'xdg-user-dirs-update'
+su -l root -c 'xdg-user-dirs-update'
 rm -f `realpath "${0%/*}/${0##*/}"`
 reboot
